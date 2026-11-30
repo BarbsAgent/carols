@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#120d0d">
-<title>Caroling Words — Songs 1–5</title>
+<title>Caroling Song Sheet</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     padding: 0 5vw 4rem;
@@ -15,6 +18,7 @@
     color: #fdf6ec;
     font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
   }
   header {
     padding: 2rem 0 1rem;
@@ -33,31 +37,26 @@
     margin-top: 0.5rem;
     line-height: 1.4;
   }
-  nav.pages {
-    display: flex;
-    gap: 0.6rem;
-    margin: 1.2rem 0 0.4rem;
-  }
-  nav.pages a {
-    flex: 1 1 0;
-    text-align: center;
-    padding: 0.85rem 0.4rem;
-    border-radius: 0.6rem;
-    text-decoration: none;
-    font-size: clamp(1rem, 4vw, 1.25rem);
-    font-weight: 700;
-    border: 2px solid #9c2b2b;
-    color: #fdf6ec;
-  }
-  nav.pages a.here { background: #9c2b2b; }
-  ol.toc {
+  p.lead {
+    font-size: clamp(1.05rem, 4.2vw, 1.3rem);
+    color: #cdbcab;
+    line-height: 1.5;
     margin: 1.4rem 0 0;
-    padding-left: 1.6em;
-    font-size: clamp(1.15rem, 4.6vw, 1.5rem);
-    font-weight: 600;
-    line-height: 1.9;
+    text-align: center;
   }
-  ol.toc a { color: #fdf6ec; text-decoration: none; border-bottom: 1px solid #5a4a46; }
+  ol.toc {
+    margin: 1.2rem 0 0;
+    padding-left: 1.7em;
+    font-size: clamp(1.25rem, 5.2vw, 1.6rem);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  ol.toc li { margin: 0 0 0.7rem; }
+  ol.toc a {
+    color: #fdf6ec;
+    text-decoration: none;
+    border-bottom: 1px solid #5a4a46;
+  }
   section.song {
     padding-top: 2.4rem;
     margin-top: 2.4rem;
@@ -79,10 +78,17 @@
     margin: 0 0 1.2rem;
   }
   p.v, p.chorus {
-    font-size: clamp(1.75rem, 7.4vw, 2.9rem);
+    font-size: clamp(1.75rem, 8.2vw, 2.9rem);
     line-height: 1.34;
     font-weight: 600;
     margin: 0 0 1.5rem;
+  }
+  /* one lyric line per span; wrapped continuations hang indented so they
+     read as the same line, not a new one */
+  span.l {
+    display: block;
+    padding-left: 1.1em;
+    text-indent: -1.1em;
   }
   p.chorus {
     font-style: italic;
@@ -93,17 +99,6 @@
     padding: 0.8rem 0.9rem 0.8rem 1rem;
   }
   p.v em, p.chorus em { color: #e8d8b8; }
-  .known {
-    font-size: clamp(1.2rem, 4.8vw, 1.6rem);
-    line-height: 1.5;
-    color: #cdbcab;
-    background: #1d1615;
-    border-left: 8px solid #5a4a46;
-    border-radius: 4px;
-    padding: 1rem 1rem 1.1rem;
-    margin: 0 0 1rem;
-  }
-  .known a { color: #f3c6c6; font-weight: 700; }
   .candles { color: #c9a227; }
   .top {
     display: block;
@@ -135,10 +130,7 @@
   <div class="sub">Moondance &middot; Kamas, Utah<br>Christmas Eve &middot; Thursday, December 24<br>5:30&ndash;6:30 PM</div>
 </header>
 
-<nav class="pages">
-  <a class="here" href="index.html">Songs 1&ndash;5</a>
-  <a href="songs-6-10.html">Songs 6&ndash;10 &rarr;</a>
-</nav>
+<p class="lead">Ten songs, in the order we sing them.<br>Tap a title to jump to the words.</p>
 
 <ol class="toc">
   <li><a href="#s1">Joy to the World</a></li>
@@ -146,197 +138,342 @@
   <li><a href="#s3">Hark! The Herald Angels Sing</a></li>
   <li><a href="#s4">Jingle Bells</a></li>
   <li><a href="#s5">Rudolph the Red-Nosed Reindeer</a></li>
+  <li><a href="#s6">Santa Claus Is Comin&rsquo; to Town</a></li>
+  <li><a href="#s7">Let It Snow</a></li>
+  <li><a href="#s8">O Come All Ye Faithful</a></li>
+  <li><a href="#s9">Silent Night <span class="candles">&mdash; candles</span></a></li>
+  <li><a href="#s10">We Wish You a Merry Christmas</a></li>
 </ol>
 
 <section class="song" id="s1">
   <div class="num">1</div>
   <h2>Joy to the World</h2>
-  <p class="v">Joy to the world, the Lord is come!<br>
-    Let earth receive her King;<br>
-    Let every heart prepare Him room,<br>
-    And heaven and nature sing,<br>
-    And heaven and nature sing,<br>
-    And heaven, and heaven and nature sing.</p>
-  <p class="v">Joy to the world, the Savior reigns!<br>
-    Let men their songs employ;<br>
-    While fields and floods, rocks, hills and plains<br>
-    Repeat the sounding joy,<br>
-    Repeat the sounding joy,<br>
-    Repeat, repeat the sounding joy.</p>
-  <p class="v">No more let sins and sorrows grow,<br>
-    Nor thorns infest the ground;<br>
-    He comes to make His blessings flow<br>
-    Far as the curse is found,<br>
-    Far as the curse is found,<br>
-    Far as, far as the curse is found.</p>
-  <p class="v">He rules the world with truth and grace,<br>
-    And makes the nations prove<br>
-    The glories of His righteousness,<br>
-    And wonders of His love,<br>
-    And wonders of His love,<br>
-    And wonders, wonders of His love.</p>
+  <p class="v">
+    <span class="l">Joy to the world, the Lord is come!</span>
+    <span class="l">Let earth receive her King;</span>
+    <span class="l">Let every heart prepare Him room,</span>
+    <span class="l">And heaven and nature sing,</span>
+    <span class="l">And heaven and nature sing,</span>
+    <span class="l">And heaven, and heaven and nature sing.</span>
+  </p>
+  <p class="v">
+    <span class="l">Joy to the world, the Savior reigns!</span>
+    <span class="l">Let men their songs employ;</span>
+    <span class="l">While fields and floods, rocks, hills and plains</span>
+    <span class="l">Repeat the sounding joy,</span>
+    <span class="l">Repeat the sounding joy,</span>
+    <span class="l">Repeat, repeat the sounding joy.</span>
+  </p>
+  <p class="v">
+    <span class="l">He rules the world with truth and grace,</span>
+    <span class="l">And makes the nations prove</span>
+    <span class="l">The glories of His righteousness,</span>
+    <span class="l">And wonders of His love,</span>
+    <span class="l">And wonders of His love,</span>
+    <span class="l">And wonders, wonders of His love.</span>
+  </p>
   <a class="top" href="#top">&uarr; Back to the song list</a>
 </section>
 
 <section class="song" id="s2">
   <div class="num">2</div>
   <h2>Deck the Halls</h2>
-  <p class="v">Deck the halls with boughs of holly,<br>
-    <em>Fa la la la la, la la la la.</em><br>
-    &rsquo;Tis the season to be jolly,<br>
-    <em>Fa la la la la, la la la la.</em><br>
-    Don we now our gay apparel,<br>
-    <em>Fa la la, la la la, la la la.</em><br>
-    Troll the ancient Yuletide carol,<br>
-    <em>Fa la la la la, la la la la.</em></p>
-  <p class="v">See the blazing Yule before us,<br>
-    <em>Fa la la la la, la la la la.</em><br>
-    Strike the harp and join the chorus,<br>
-    <em>Fa la la la la, la la la la.</em><br>
-    Follow me in merry measure,<br>
-    <em>Fa la la, la la la, la la la.</em><br>
-    While I tell of Yuletide treasure,<br>
-    <em>Fa la la la la, la la la la.</em></p>
-  <p class="v">Fast away the old year passes,<br>
-    <em>Fa la la la la, la la la la.</em><br>
-    Hail the new, ye lads and lasses,<br>
-    <em>Fa la la la la, la la la la.</em><br>
-    Sing we joyous all together,<br>
-    <em>Fa la la, la la la, la la la.</em><br>
-    Heedless of the wind and weather,<br>
-    <em>Fa la la la la, la la la la.</em></p>
+  <p class="v">
+    <span class="l">Deck the halls with boughs of holly,</span>
+    <span class="l"><em>Fa la la la la, la la la la.</em></span>
+    <span class="l">&rsquo;Tis the season to be jolly,</span>
+    <span class="l"><em>Fa la la la la, la la la la.</em></span>
+    <span class="l">Don we now our gay apparel,</span>
+    <span class="l"><em>Fa la la, la la la, la la la.</em></span>
+    <span class="l">Troll the ancient Yuletide carol,</span>
+    <span class="l"><em>Fa la la la la, la la la la.</em></span>
+  </p>
+  <p class="v">
+    <span class="l">See the blazing Yule before us,</span>
+    <span class="l"><em>Fa la la la la, la la la la.</em></span>
+    <span class="l">Strike the harp and join the chorus,</span>
+    <span class="l"><em>Fa la la la la, la la la la.</em></span>
+    <span class="l">Follow me in merry measure,</span>
+    <span class="l"><em>Fa la la, la la la, la la la.</em></span>
+    <span class="l">While I tell of Yuletide treasure,</span>
+    <span class="l"><em>Fa la la la la, la la la la.</em></span>
+  </p>
+  <p class="v">
+    <span class="l">Fast away the old year passes,</span>
+    <span class="l"><em>Fa la la la la, la la la la.</em></span>
+    <span class="l">Hail the new, ye lads and lasses,</span>
+    <span class="l"><em>Fa la la la la, la la la la.</em></span>
+    <span class="l">Sing we joyous all together,</span>
+    <span class="l"><em>Fa la la, la la la, la la la.</em></span>
+    <span class="l">Heedless of the wind and weather,</span>
+    <span class="l"><em>Fa la la la la, la la la la.</em></span>
+  </p>
   <a class="top" href="#top">&uarr; Back to the song list</a>
 </section>
 
 <section class="song" id="s3">
   <div class="num">3</div>
   <h2>Hark! The Herald Angels Sing</h2>
-  <p class="v">Hark! the herald angels sing,<br>
-    &ldquo;Glory to the newborn King;<br>
-    Peace on earth, and mercy mild,<br>
-    God and sinners reconciled!&rdquo;<br>
-    Joyful, all ye nations, rise,<br>
-    Join the triumph of the skies;<br>
-    With th&rsquo;angelic host proclaim,<br>
-    &ldquo;Christ is born in Bethlehem!&rdquo;</p>
-  <p class="chorus">Hark! the herald angels sing,<br>
-    &ldquo;Glory to the newborn King!&rdquo;</p>
-  <p class="v">Christ, by highest heaven adored,<br>
-    Christ, the everlasting Lord:<br>
-    Late in time behold Him come,<br>
-    Offspring of the Virgin&rsquo;s womb.<br>
-    Veiled in flesh the Godhead see,<br>
-    Hail th&rsquo;incarnate Deity!<br>
-    Pleased as man with man to dwell,<br>
-    Jesus, our Emmanuel.</p>
-  <p class="chorus">Hark! the herald angels sing,<br>
-    &ldquo;Glory to the newborn King!&rdquo;</p>
-  <p class="v">Hail the heaven-born Prince of Peace!<br>
-    Hail the Sun of Righteousness!<br>
-    Light and life to all He brings,<br>
-    Risen with healing in His wings.<br>
-    Mild He lays His glory by,<br>
-    Born that man no more may die,<br>
-    Born to raise the sons of earth,<br>
-    Born to give them second birth.</p>
-  <p class="chorus">Hark! the herald angels sing,<br>
-    &ldquo;Glory to the newborn King!&rdquo;</p>
+  <p class="v">
+    <span class="l">Hark! the herald angels sing,</span>
+    <span class="l">&ldquo;Glory to the newborn King;</span>
+    <span class="l">Peace on earth, and mercy mild,</span>
+    <span class="l">God and sinners reconciled!&rdquo;</span>
+    <span class="l">Joyful, all ye nations, rise,</span>
+    <span class="l">Join the triumph of the skies;</span>
+    <span class="l">With th&rsquo;angelic host proclaim,</span>
+    <span class="l">&ldquo;Christ is born in Bethlehem!&rdquo;</span>
+  </p>
+  <p class="chorus">
+    <span class="l">Hark! the herald angels sing,</span>
+    <span class="l">&ldquo;Glory to the newborn King!&rdquo;</span>
+  </p>
+  <p class="v">
+    <span class="l">Hail the heaven-born Prince of Peace!</span>
+    <span class="l">Hail the Sun of Righteousness!</span>
+    <span class="l">Light and life to all He brings,</span>
+    <span class="l">Risen with healing in His wings.</span>
+    <span class="l">Mild He lays His glory by,</span>
+    <span class="l">Born that man no more may die,</span>
+    <span class="l">Born to raise the sons of earth,</span>
+    <span class="l">Born to give them second birth.</span>
+  </p>
+  <p class="chorus">
+    <span class="l">Hark! the herald angels sing,</span>
+    <span class="l">&ldquo;Glory to the newborn King!&rdquo;</span>
+  </p>
   <a class="top" href="#top">&uarr; Back to the song list</a>
 </section>
 
 <section class="song" id="s4">
   <div class="num">4</div>
   <h2>Jingle Bells</h2>
-  <p class="v">Dashing through the snow<br>
-    In a one-horse open sleigh,<br>
-    O&rsquo;er the fields we go,<br>
-    Laughing all the way;<br>
-    Bells on bobtail ring,<br>
-    Making spirits bright,<br>
-    What fun it is to ride and sing<br>
-    A sleighing song tonight!</p>
-  <p class="chorus">Jingle bells, jingle bells,<br>
-    Jingle all the way!<br>
-    Oh, what fun it is to ride<br>
-    In a one-horse open sleigh!</p>
-  <p class="v">A day or two ago<br>
-    I thought I&rsquo;d take a ride,<br>
-    And soon Miss Fanny Bright<br>
-    Was seated by my side;<br>
-    The horse was lean and lank,<br>
-    Misfortune was his lot,<br>
-    He got into a drifted bank<br>
-    And then we got upsot!</p>
-  <p class="chorus">Jingle bells, jingle bells,<br>
-    Jingle all the way!<br>
-    Oh, what fun it is to ride<br>
-    In a one-horse open sleigh!</p>
-  <p class="v">A day or two ago,<br>
-    The story I must tell,<br>
-    I went out on the snow<br>
-    And on my back I fell;<br>
-    A gent was riding by<br>
-    In a one-horse open sleigh,<br>
-    He laughed as there I sprawling lay<br>
-    But quickly drove away!</p>
-  <p class="chorus">Jingle bells, jingle bells,<br>
-    Jingle all the way!<br>
-    Oh, what fun it is to ride<br>
-    In a one-horse open sleigh!</p>
-  <p class="v">Now the ground is white,<br>
-    Go it while you&rsquo;re young,<br>
-    Take the girls tonight<br>
-    And sing this sleighing song;<br>
-    Just get a bobtailed bay,<br>
-    Two forty for his speed,<br>
-    Then hitch him to an open sleigh<br>
-    And crack! you&rsquo;ll take the lead!</p>
-  <p class="chorus">Jingle bells, jingle bells,<br>
-    Jingle all the way!<br>
-    Oh, what fun it is to ride<br>
-    In a one-horse open sleigh!</p>
+  <p class="v">
+    <span class="l">Dashing through the snow</span>
+    <span class="l">In a one-horse open sleigh,</span>
+    <span class="l">O&rsquo;er the fields we go,</span>
+    <span class="l">Laughing all the way;</span>
+    <span class="l">Bells on bobtail ring,</span>
+    <span class="l">Making spirits bright,</span>
+    <span class="l">What fun it is to ride and sing</span>
+    <span class="l">A sleighing song tonight!</span>
+  </p>
+  <p class="chorus">
+    <span class="l">Jingle bells, jingle bells,</span>
+    <span class="l">Jingle all the way!</span>
+    <span class="l">Oh, what fun it is to ride</span>
+    <span class="l">In a one-horse open sleigh!</span>
+  </p>
+  <p class="chorus">
+    <span class="l">Jingle bells, jingle bells,</span>
+    <span class="l">Jingle all the way!</span>
+    <span class="l">Oh, what fun it is to ride</span>
+    <span class="l">In a one-horse open sleigh!</span>
+  </p>
   <a class="top" href="#top">&uarr; Back to the song list</a>
 </section>
 
 <section class="song" id="s5">
   <div class="num">5</div>
   <h2>Rudolph the Red-Nosed Reindeer</h2>
-  <p class="v">You know Dasher and Dancer<br>
-    And Prancer and Vixen,<br>
-    Comet and Cupid<br>
-    And Donner and Blitzen&hellip;<br>
-    But do you recall<br>
-    The most famous reindeer of all?</p>
-  <p class="v">Rudolph the red-nosed reindeer<br>
-    Had a very shiny nose,<br>
-    And if you ever saw it,<br>
-    You would even say it glows.</p>
-  <p class="v">All of the other reindeer<br>
-    Used to laugh and call him names;<br>
-    They never let poor Rudolph<br>
-    Join in any reindeer games.</p>
-  <p class="v">Then one foggy Christmas Eve<br>
-    Santa came to say,<br>
-    &ldquo;Rudolph with your nose so bright,<br>
-    Won&rsquo;t you guide my sleigh tonight?&rdquo;</p>
-  <p class="v">Then how the reindeer loved him<br>
-    As they shouted out with glee,<br>
-    &ldquo;Rudolph the red-nosed reindeer,<br>
-    You&rsquo;ll go down in history!&rdquo;</p>
-  <p class="chorus">Rudolph the red-nosed reindeer<br>
-    Had a very shiny nose,<br>
-    And if you ever saw it,<br>
-    You would even say it glows!</p>
+  <p class="v">
+    <span class="l">You know Dasher and Dancer</span>
+    <span class="l">And Prancer and Vixen,</span>
+    <span class="l">Comet and Cupid</span>
+    <span class="l">And Donner and Blitzen&hellip;</span>
+    <span class="l">But do you recall</span>
+    <span class="l">The most famous reindeer of all?</span>
+  </p>
+  <p class="v">
+    <span class="l">Rudolph the red-nosed reindeer</span>
+    <span class="l">Had a very shiny nose,</span>
+    <span class="l">And if you ever saw it,</span>
+    <span class="l">You would even say it glows.</span>
+  </p>
+  <p class="v">
+    <span class="l">All of the other reindeer</span>
+    <span class="l">Used to laugh and call him names;</span>
+    <span class="l">They never let poor Rudolph</span>
+    <span class="l">Join in any reindeer games.</span>
+  </p>
+  <p class="v">
+    <span class="l">Then one foggy Christmas Eve</span>
+    <span class="l">Santa came to say,</span>
+    <span class="l">&ldquo;Rudolph with your nose so bright,</span>
+    <span class="l">Won&rsquo;t you guide my sleigh tonight?&rdquo;</span>
+  </p>
+  <p class="v">
+    <span class="l">Then how the reindeer loved him</span>
+    <span class="l">As they shouted out with glee,</span>
+    <span class="l">&ldquo;Rudolph the red-nosed reindeer,</span>
+    <span class="l">You&rsquo;ll go down in history!&rdquo;</span>
+  </p>
   <a class="top" href="#top">&uarr; Back to the song list</a>
 </section>
 
-<nav class="pages" style="margin-top:2.5rem">
-  <a href="songs-6-10.html">Songs 6&ndash;10 &rarr;</a>
-</nav>
+<section class="song" id="s6">
+  <div class="num">6</div>
+  <h2>Santa Claus Is Comin&rsquo; to Town</h2>
+  <p class="v">
+    <span class="l">You better watch out, you better not cry,</span>
+    <span class="l">Better not pout, I&rsquo;m telling you why:</span>
+    <span class="l">Santa Claus is comin&rsquo; to town!</span>
+  </p>
+  <p class="v">
+    <span class="l">He&rsquo;s making a list, he&rsquo;s checking it twice,</span>
+    <span class="l">Gonna find out who&rsquo;s naughty or nice,</span>
+    <span class="l">Santa Claus is comin&rsquo; to town!</span>
+  </p>
+  <p class="v">
+    <span class="l">He sees you when you&rsquo;re sleeping,</span>
+    <span class="l">He knows when you&rsquo;re awake,</span>
+    <span class="l">He knows if you&rsquo;ve been bad or good,</span>
+    <span class="l">So be good for goodness sake!</span>
+  </p>
+  <p class="v">
+    <span class="l">Oh! You better watch out, you better not cry,</span>
+    <span class="l">Better not pout, I&rsquo;m telling you why:</span>
+    <span class="l">Santa Claus is comin&rsquo; to town!</span>
+  </p>
+  <a class="top" href="#top">&uarr; Back to the song list</a>
+</section>
+
+<section class="song" id="s7">
+  <div class="num">7</div>
+  <h2>Let It Snow</h2>
+  <p class="v">
+    <span class="l">Oh, the weather outside is frightful,</span>
+    <span class="l">But the fire is so delightful,</span>
+    <span class="l">And since we&rsquo;ve no place to go,</span>
+    <span class="l">Let it snow, let it snow, let it snow!</span>
+  </p>
+  <p class="v">
+    <span class="l">It doesn&rsquo;t show signs of stopping,</span>
+    <span class="l">And I brought some corn for popping,</span>
+    <span class="l">The lights are turned way down low,</span>
+    <span class="l">Let it snow, let it snow, let it snow!</span>
+  </p>
+  <p class="v">
+    <span class="l">When we finally kiss goodnight,</span>
+    <span class="l">How I&rsquo;ll hate going out in the storm;</span>
+    <span class="l">But if you really hold me tight,</span>
+    <span class="l">All the way home I&rsquo;ll be warm.</span>
+  </p>
+  <p class="v">
+    <span class="l">The fire is slowly dying,</span>
+    <span class="l">And, my dear, we&rsquo;re still goodbye-ing,</span>
+    <span class="l">But as long as you love me so,</span>
+    <span class="l">Let it snow, let it snow, let it snow!</span>
+  </p>
+  <a class="top" href="#top">&uarr; Back to the song list</a>
+</section>
+
+<section class="song" id="s8">
+  <div class="num">8</div>
+  <h2>O Come All Ye Faithful</h2>
+  <p class="v">
+    <span class="l">O come, all ye faithful,</span>
+    <span class="l">Joyful and triumphant,</span>
+    <span class="l">O come ye, O come ye to Bethlehem;</span>
+    <span class="l">Come and behold Him,</span>
+    <span class="l">Born the King of angels:</span>
+  </p>
+  <p class="chorus">
+    <span class="l">O come, let us adore Him,</span>
+    <span class="l">O come, let us adore Him,</span>
+    <span class="l">O come, let us adore Him,</span>
+    <span class="l">Christ the Lord!</span>
+  </p>
+  <p class="v">
+    <span class="l">Sing, choirs of angels,</span>
+    <span class="l">Sing in exultation,</span>
+    <span class="l">Sing, all ye citizens of heaven above;</span>
+    <span class="l">Glory to God,</span>
+    <span class="l">All glory in the highest:</span>
+  </p>
+  <p class="chorus">
+    <span class="l">O come, let us adore Him,</span>
+    <span class="l">O come, let us adore Him,</span>
+    <span class="l">O come, let us adore Him,</span>
+    <span class="l">Christ the Lord!</span>
+  </p>
+  <p class="v">
+    <span class="l">Yea, Lord, we greet Thee,</span>
+    <span class="l">Born this happy morning;</span>
+    <span class="l">Jesus, to Thee be all glory given;</span>
+    <span class="l">Word of the Father,</span>
+    <span class="l">Now in flesh appearing:</span>
+  </p>
+  <p class="chorus">
+    <span class="l">O come, let us adore Him,</span>
+    <span class="l">O come, let us adore Him,</span>
+    <span class="l">O come, let us adore Him,</span>
+    <span class="l">Christ the Lord!</span>
+  </p>
+  <a class="top" href="#top">&uarr; Back to the song list</a>
+</section>
+
+<section class="song" id="s9">
+  <div class="num">9</div>
+  <h2>Silent Night <span class="candles">&mdash; candles</span></h2>
+  <p class="v">
+    <span class="l">Silent night, holy night!</span>
+    <span class="l">All is calm, all is bright</span>
+    <span class="l">Round yon virgin mother and child.</span>
+    <span class="l">Holy infant so tender and mild,</span>
+    <span class="l">Sleep in heavenly peace,</span>
+    <span class="l">Sleep in heavenly peace.</span>
+  </p>
+  <p class="v">
+    <span class="l">Silent night, holy night!</span>
+    <span class="l">Shepherds quake at the sight;</span>
+    <span class="l">Glories stream from heaven afar,</span>
+    <span class="l">Heavenly hosts sing Alleluia!</span>
+    <span class="l">Christ the Savior is born,</span>
+    <span class="l">Christ the Savior is born!</span>
+  </p>
+  <p class="v">
+    <span class="l">Silent night, holy night!</span>
+    <span class="l">Son of God, love&rsquo;s pure light</span>
+    <span class="l">Radiant beams from Thy holy face</span>
+    <span class="l">With the dawn of redeeming grace,</span>
+    <span class="l">Jesus, Lord, at Thy birth,</span>
+    <span class="l">Jesus, Lord, at Thy birth.</span>
+  </p>
+  <a class="top" href="#top">&uarr; Back to the song list</a>
+</section>
+
+<section class="song" id="s10">
+  <div class="num">10</div>
+  <h2>We Wish You a Merry Christmas</h2>
+  <p class="v">
+    <span class="l">We wish you a merry Christmas,</span>
+    <span class="l">We wish you a merry Christmas,</span>
+    <span class="l">We wish you a merry Christmas</span>
+    <span class="l">And a happy New Year!</span>
+  </p>
+  <p class="v">
+    <span class="l">Good tidings we bring</span>
+    <span class="l">To you and your kin;</span>
+    <span class="l">Good tidings for Christmas</span>
+    <span class="l">And a happy New Year!</span>
+  </p>
+  <p class="v">
+    <span class="l">Now bring us some figgy pudding,</span>
+    <span class="l">Now bring us some figgy pudding,</span>
+    <span class="l">Now bring us some figgy pudding,</span>
+    <span class="l">And bring it right here!</span>
+  </p>
+  <p class="v">
+    <span class="l">We wish you a merry Christmas</span>
+    <span class="l">And a happy New Year!</span>
+  </p>
+  <a class="top" href="#top">&uarr; Back to the song list</a>
+</section>
 
 <footer>
   Christmas Caroling by Candlelight &middot; Moondance, Kamas, Utah<br>
-  December 24, 2026
+  Private song sheet for our guests.
 </footer>
 
 </body>
